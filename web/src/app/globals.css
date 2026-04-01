@@ -1,0 +1,339 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS  —  light, clean, professional
+───────────────────────────────────────────────────────────── */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Backgrounds */
+  --bg-page:      #f8fafc;
+  --bg-white:     #ffffff;
+  --bg-subtle:    #f1f5f9;
+  --bg-hover:     #f8fafc;
+
+  /* Borders */
+  --border:       #e2e8f0;
+  --border-muted: #f1f5f9;
+  --border-focus: #6366f1;
+
+  /* Accent — indigo */
+  --accent:       #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-light: #eef2ff;
+  --accent-mid:   #c7d2fe;
+  --accent-text:  #4338ca;
+
+  /* Text hierarchy */
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+  --text-placeholder:#cbd5e1;
+
+  /* Semantic */
+  --success:        #059669;
+  --success-bg:     #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-text:   #065f46;
+
+  --error:          #dc2626;
+  --error-bg:       #fef2f2;
+  --error-border:   #fecaca;
+  --error-text:     #991b1b;
+
+  --warning:        #d97706;
+  --warning-bg:     #fffbeb;
+  --warning-border: #fde68a;
+
+  /* Timer urgency */
+  --timer-normal:  #0f172a;
+  --timer-warn:    #d97706;
+  --timer-urgent:  #dc2626;
+
+  /* Elevation */
+  --shadow-sm:  0 1px 2px rgba(15,23,42,0.05);
+  --shadow-md:  0 4px 12px rgba(15,23,42,0.08);
+  --shadow-lg:  0 8px 24px rgba(15,23,42,0.1);
+  --shadow-card:0 1px 3px rgba(15,23,42,0.07), 0 1px 2px rgba(15,23,42,0.04);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BASE
+───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-subtle); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-mid); }
+
+/* ─────────────────────────────────────────────────────────────
+   LAYOUT WRAPPERS
+───────────────────────────────────────────────────────────── */
+.page-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CARDS
+───────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.card:hover { border-color: var(--accent-mid); }
+.card.answered {
+  border-color: var(--accent-mid);
+  box-shadow: 0 0 0 3px var(--accent-light), var(--shadow-card);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BADGES
+───────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-indigo {
+  background: var(--accent-light);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-mid);
+}
+.badge-violet {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+.badge-sky {
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: none;
+  cursor: pointer;
+  transition: background 150ms ease, box-shadow 150ms ease, transform 100ms ease;
+  box-shadow: 0 1px 2px rgba(99,102,241,0.3);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 12px rgba(99,102,241,0.35);
+  transform: translateY(-1px);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(99,102,241,0.3);
+}
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: var(--bg-white);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.btn-ghost:hover {
+  border-color: var(--accent-mid);
+  color: var(--accent-text);
+  background: var(--accent-light);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   OPTION ROWS  (radio / checkbox choices)
+───────────────────────────────────────────────────────────── */
+.option-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-white);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.option-row:hover {
+  border-color: var(--accent-mid);
+  background: var(--accent-light);
+  color: var(--text-primary);
+}
+.option-row.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent-text);
+  font-weight: 500;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TEXT INPUT
+───────────────────────────────────────────────────────────── */
+.quiz-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-white);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  transition: all 150ms ease;
+  outline: none;
+}
+.quiz-input::placeholder { color: var(--text-placeholder); }
+.quiz-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+.quiz-input.has-value {
+  border-color: var(--accent-mid);
+  background: var(--accent-light);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PROGRESS BAR
+───────────────────────────────────────────────────────────── */
+.progress-track {
+  height: 3px;
+  background: var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 0 99px 99px 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TIMER  — live elapsed clock shown during quiz
+───────────────────────────────────────────────────────────── */
+.timer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 300ms ease, background 300ms ease, border-color 300ms ease;
+}
+.timer-chip.normal {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.timer-chip.warn {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning);
+}
+.timer-chip.urgent {
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error);
+  animation: timerPulse 0.8s ease infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SCORE RING — results page
+───────────────────────────────────────────────────────────── */
+@keyframes ringDraw {
+  from { stroke-dashoffset: 276.46; }
+}
+.animate-ring { animation: ringDraw 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ─────────────────────────────────────────────────────────────
+   MOTION
+───────────────────────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes tickPop {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.65); }
+}
+
+.animate-slide-up { animation: slideUp 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.animate-fade-in  { animation: fadeIn 0.3s ease both; }
+.animate-tick     { animation: tickPop 0.18s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* stagger delays */
+.d-1  { animation-delay: 0.04s; }  .d-2  { animation-delay: 0.08s; }
+.d-3  { animation-delay: 0.12s; }  .d-4  { animation-delay: 0.16s; }
+.d-5  { animation-delay: 0.20s; }  .d-6  { animation-delay: 0.24s; }
+.d-7  { animation-delay: 0.28s; }  .d-8  { animation-delay: 0.32s; }
+.d-9  { animation-delay: 0.36s; }  .d-10 { animation-delay: 0.40s; }
+.d-11 { animation-delay: 0.44s; }  .d-12 { animation-delay: 0.48s; }
